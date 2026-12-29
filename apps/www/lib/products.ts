@@ -7,6 +7,8 @@ export type Product = {
   name: string
   image: string
   status: Status
+  /** The address of the latest Mac installers, without the `-<theme>-<lang>.dmg` ending. */
+  download?: string
   verb: string
   category: string
   tagline: string
@@ -29,6 +31,8 @@ export const products: Product[] = [
     name: "One",
     image: "/images/products/one.jpg",
     status: "development",
+    download:
+      "https://github.com/e-suiss/one-releases/releases/latest/download/One",
     verb: "Understand",
     category: "Personal agent",
     tagline: "The personal agent that works for you.",

@@ -26,6 +26,7 @@ export const dictionary = {
   learnMore: "Learn more",
   visitSite: "Visit site",
   inDevelopment: "In development",
+  downloadMac: "Download for Mac",
   planned: "Planned",
   principlesLabel: "Principles",
   standardsLabel: "Standards and protocols",

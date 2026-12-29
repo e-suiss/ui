@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import type * as React from "react"
 import { Anchor } from "@/components/anchor"
 import { Arrow, ease, Label } from "@/components/arrow"
+import { DownloadButton } from "@/components/download-button"
 import { JsonLd } from "@/components/json-ld"
 import { dictionary } from "@/lib/dictionary"
 import { pageMetadata } from "@/lib/metadata"
@@ -152,9 +153,16 @@ export default async function ProductPage({ params }: PageProps<"/[product]">) {
             <span>
               ({String(position + 1).padStart(2, "0")}) {product.category}
             </span>
-            <span className="rounded-full bg-white/15 px-3 py-1.5 backdrop-blur-xl">
-              {statusLabel(product)}
-            </span>
+            {product.download ? (
+              <DownloadButton
+                base={product.download}
+                label={dictionary.downloadMac}
+              />
+            ) : (
+              <span className="rounded-full bg-white/15 px-3 py-1.5 backdrop-blur-xl">
+                {statusLabel(product)}
+              </span>
+            )}
           </div>
           <h1 className="text-[clamp(5rem,16vw,16rem)] leading-[0.82] font-semibold tracking-[-0.065em]">
             {product.name}
